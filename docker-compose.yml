@@ -29,6 +29,10 @@ services:
 
       # Бастапқы мәліметтерді автоматты түрде енгізу
       - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    
+      - ./database/permissions.sql:/docker-entrypoint-initdb.d/03-permissions.sql:ro
+
+      - ./database/permissions.sql:/docker-entrypoint-initdb.d/03-permissions.sql:ro
 
     # PostgreSQL жұмысын автоматты тексеру
     healthcheck:
