@@ -31,3 +31,15 @@ build/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Python виртуалды ортасы
+.venv/
+__pycache__/
+
+# Деректер базасының резервтік көшірмелері
+*.dump
+database/laws_backup*.json
+
+# Әлі тексерілмеген құқықтық мәліметтер
+database/laws_fetched.json
+database/laws_review.xlsx

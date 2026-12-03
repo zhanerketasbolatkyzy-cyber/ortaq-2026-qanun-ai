@@ -1,0 +1,70 @@
+
+[
+    {
+        "category_name": "Студенттердің құқықтары",
+        "document_title": "ҚР Білім туралы Заңы",
+        "source_url": "https://old.adilet.zan.kz/kaz/docs/Z070000319_",
+        "articles": [3, 8, 21, 22, 26, 35, 37, 39, 47, 62]
+    },
+    {
+        "category_name": "Еңбек құқығы",
+        "document_title": "Қазақстан Республикасының Еңбек кодексі",
+        "source_url": "https://old.adilet.zan.kz/kaz/docs/K1500000414",
+        "articles": [6, 22, 28, 30, 31, 36, 70, 98, 103, 138]
+    },
+    {
+        "category_name": "Тұрғын үй құқығы",
+        "document_title": "ҚР Тұрғын үй қатынастары туралы Заңы",
+        "source_url": "https://old.adilet.zan.kz/kaz/docs/Z970000094_",
+        "articles": [2, 8, 23, 24, 25, 111, 112, 114, 115]
+    },
+    {
+        "category_name": "Әкімшілік құқық",
+        "document_title": "ҚР Әкімшілік құқық бұзушылық туралы кодексі",
+        "source_url": "https://old.adilet.zan.kz/kaz/docs/K1400000235",
+        "articles": [65, 127, 131, 434, 435, 437, 440, 441, 442, 492, "73-3"]
+    },
+    {
+        "category_name": "Қылмыстық құқық",
+        "document_title": "Қазақстан Республикасының Қылмыстық кодексі",
+        "source_url": "https://old.adilet.zan.kz/kaz/docs/K1400000226",
+        "articles": [15, 131, 147, 188, 190, 205, 274, 293, 296]
+    },
+    {
+        "category_name": "Әскери міндет",
+        "document_title": "ҚР Әскери қызмет туралы Заңы",
+        "source_url": "https://old.adilet.zan.kz/kaz/docs/Z1200000561",
+        "articles": [35, 36]
+    },
+    {
+        "category_name": "Тұтынушылардың құқықтары",
+        "document_title": "ҚР Тұтынушылардың құқықтарын қорғау туралы Заңы",
+        "source_url": "https://old.adilet.zan.kz/kaz/docs/Z100000274_",
+        "articles": [7]
+    },
+    {
+    "category_name": "Денсаулық сақтау құқығы",
+    "document_title": "ҚР Міндетті әлеуметтік медициналық сақтандыру туралы Заңы",
+    "source_url": "https://old.adilet.zan.kz/kaz/docs/Z1500000405",
+    "articles": [26]
+},
+{
+    "category_name": "Денсаулық сақтау құқығы",
+    "document_title": "ҚР Халық денсаулығы және денсаулық сақтау жүйесі туралы Кодексі",
+    "source_url": "https://old.adilet.zan.kz/kaz/docs/K2000000360",
+    "articles": [77, 273]
+},
+{
+    "category_name": "Әлеуметтік қолдау",
+    "document_title": "ҚР Мемлекеттік жастар саясаты туралы Заңы",
+    "source_url": "https://old.adilet.zan.kz/kaz/docs/Z1500000285",
+    "articles": [1, 4, 11]
+},
+{
+    "category_name": "Студенттердің құқықтары",
+    "document_title": "ҚР Қазақстан Республикасындағы баланың құқықтары туралы Заңы",
+    "source_url": "https://old.adilet.zan.kz/kaz/docs/Z020000345_",
+    "articles": [15]
+}
+]
+
