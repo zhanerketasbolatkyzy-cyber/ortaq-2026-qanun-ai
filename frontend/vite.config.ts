@@ -7,6 +7,9 @@ export default defineConfig({
   server: {
     host: '127.0.0.1',
     port: 4183,
+    allowedHosts: [
+      'goals-famous-likely-analytical.trycloudflare.com'
+    ],
     proxy: {
       '/api': 'http://127.0.0.1:8000',
     },
