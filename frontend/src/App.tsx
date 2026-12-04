@@ -64,6 +64,7 @@ export default function App() {
   const [asking, setAsking] = useState(false)
   const [casesCategory, setCasesCategory] = useState<number | null>(null)
   const nextId = useRef(1)
+  const askLock = useRef(false)
 
   const text = copy[language]
 
@@ -117,7 +118,8 @@ export default function App() {
   const ask = useCallback(
     async (question: string) => {
       const trimmed = question.trim()
-      if (trimmed.length < 2 || asking) return
+      if (trimmed.length < 2 || askLock.current) return
+      askLock.current = true
       navigate("chat")
       setMessages((current) => [...current, { id: nextId.current++, role: "user", text: trimmed }])
       setAsking(true)
@@ -128,10 +130,11 @@ export default function App() {
         const message = error instanceof Error ? error.message : copy[language].offline
         setMessages((current) => [...current, { id: nextId.current++, role: "error", text: message }])
       } finally {
+        askLock.current = false
         setAsking(false)
       }
     },
-    [asking, language],
+    [language],
   )
 
   function openCases(categoryId: number | null) {

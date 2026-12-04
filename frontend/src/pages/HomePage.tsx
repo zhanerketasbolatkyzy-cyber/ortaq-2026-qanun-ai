@@ -51,7 +51,7 @@ export function HomePage({
               onChange={(event) => setQuestion(event.target.value)}
               placeholder={text.heroPlaceholder}
               maxLength={800}
-              className="min-w-0 flex-1 rounded-[1.25rem] bg-transparent px-4 py-3 text-base outline-none placeholder:text-ink/40"
+              className="min-w-0 flex-1 rounded-[1.25rem] bg-transparent px-4 py-3 text-base outline-none placeholder:text-ink/40 focus-visible:outline-2 focus-visible:outline-brass"
             />
             <Button type="submit" disabled={question.trim().length < 2}>
               {text.heroSubmit}
@@ -68,7 +68,7 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={() => onAsk(item)}
-                  className="group flex w-full items-center justify-between gap-3 rounded-2xl bg-white/8 px-4 py-3 text-left text-sm transition hover:bg-white/15"
+                  className="group flex w-full items-center justify-between gap-3 rounded-2xl bg-white/10 px-4 py-3 text-left text-sm transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
                 >
                   <span>{item}</span>
                   <span aria-hidden="true" className="text-brass transition group-hover:translate-x-1">

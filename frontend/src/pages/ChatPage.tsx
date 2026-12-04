@@ -56,7 +56,7 @@ export function ChatPage({
                   key={item}
                   type="button"
                   onClick={() => onAsk(item)}
-                  className="rounded-full border border-line bg-card px-4 py-2 text-left text-sm transition hover:border-brass"
+                  className="rounded-full border border-line bg-card px-4 py-2 text-left text-sm transition hover:border-brass focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
                 >
                   {item}
                 </button>
@@ -88,7 +88,7 @@ export function ChatPage({
         })}
 
         {asking ? (
-          <div className="flex items-center gap-3 rounded-[1.5rem] border border-line bg-card px-5 py-4 text-sm text-ink/70">
+          <div role="status" className="flex items-center gap-3 rounded-[1.5rem] border border-line bg-card px-5 py-4 text-sm text-ink/70">
             <span className="flex gap-1" aria-hidden="true">
               <span className="size-2 animate-bounce rounded-full bg-brass [animation-delay:-0.3s]" />
               <span className="size-2 animate-bounce rounded-full bg-brass [animation-delay:-0.15s]" />

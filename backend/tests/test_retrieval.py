@@ -43,6 +43,21 @@ def test_model_reply_with_unknown_article_is_rejected() -> None:
     assert not _stays_inside_context("Дерекқорда мұндай ереже жоқ.", context)
     assert _stays_inside_context("Under Article 36 the probation period is set in the contract.", context)
     assert not _stays_inside_context("Under Article 99 there is a fine.", context)
+    assert _stays_inside_context("По ст. 36 срок указан в договоре.", context)
+    assert _stays_inside_context("Согласно статье 36 испытательный срок указывается в договоре.", context)
+    assert not _stays_inside_context("Сынақ мерзімі 3 ай.", context)
+    assert not _stays_inside_context("Согласно статье136 сынақ мерзімі бар.", context)
+    assert not _stays_inside_context("Согласно статьи 36 и 99 сынақ мерзімі бар.", context)
+    assert not _stays_inside_context("Согласно статье 36-1 сынақ мерзімі бар.", context)
+    assert not _stays_inside_context("Согласно статье № 99 сынақ мерзімі бар.", context)
+    assert not _stays_inside_context("в 99-й статье сынақ мерзімі бар.", context)
+    assert _stays_inside_context("36-баптың 2-тармағында сынақ мерзімі шартта жазылады.", context)
+    assert not _stays_inside_context("Мәтін ішінде текст 36 деп жазылған.", context)
+    assert not _stays_inside_context("Согласно статье 99 предусмотрен штраф.", context)
+    assert not _stays_inside_context(
+        "36-бап бойынша шартта жазылады. Согласно статье 99 предусмотрен штраф.",
+        context,
+    )
 
 
 def test_gemini_runs_first_and_openai_is_only_the_fallback(monkeypatch) -> None:

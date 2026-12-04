@@ -37,47 +37,59 @@ async def health(session: AsyncSession = Depends(get_session)) -> HealthOut:
 
 @router.get("/categories", response_model=list[CategoryOut])
 async def list_categories(session: AsyncSession = Depends(get_session)) -> list[LegalCategory]:
-    rows = await session.scalars(select(LegalCategory).order_by(LegalCategory.category_id))
-    return list(rows.all())
+    try:
+        rows = await session.scalars(select(LegalCategory).order_by(LegalCategory.category_id))
+        return list(rows.all())
+    except SQLAlchemyError as exc:
+        raise _database_down() from exc
 
 
 @router.get("/documents", response_model=list[DocumentOut])
 async def list_documents(session: AsyncSession = Depends(get_session)) -> list[DocumentOut]:
-    rows = await session.scalars(
-        select(LegalDocument)
-        .options(selectinload(LegalDocument.category))
-        .order_by(LegalDocument.document_id)
-    )
-    return [
-        DocumentOut(
-            document_id=row.document_id,
-            category_id=row.category_id,
-            category_name=row.category.category_name if row.category else None,
-            title=row.title,
-            source_url=row.source_url,
-            updated_at=row.updated_at,
+    try:
+        rows = await session.scalars(
+            select(LegalDocument)
+            .options(selectinload(LegalDocument.category))
+            .order_by(LegalDocument.document_id)
         )
-        for row in rows.all()
-    ]
+        return [
+            DocumentOut(
+                document_id=row.document_id,
+                category_id=row.category_id,
+                category_name=row.category.category_name if row.category else None,
+                title=row.title,
+                source_url=row.source_url,
+                updated_at=row.updated_at,
+            )
+            for row in rows.all()
+        ]
+    except SQLAlchemyError as exc:
+        raise _database_down() from exc
 
 
 @router.get("/articles", response_model=list[ArticleOut])
 async def list_articles(session: AsyncSession = Depends(get_session)) -> list[ArticleOut]:
-    rows = await session.scalars(
-        select(LegalArticle)
-        .options(selectinload(LegalArticle.document))
-        .order_by(LegalArticle.article_id)
-    )
-    return [_article_out(row) for row in rows.all()]
+    try:
+        rows = await session.scalars(
+            select(LegalArticle)
+            .options(selectinload(LegalArticle.document))
+            .order_by(LegalArticle.article_id)
+        )
+        return [_article_out(row) for row in rows.all()]
+    except SQLAlchemyError as exc:
+        raise _database_down() from exc
 
 
 @router.get("/articles/{article_id}", response_model=ArticleOut)
 async def get_article(article_id: int, session: AsyncSession = Depends(get_session)) -> ArticleOut:
-    row = await session.scalar(
-        select(LegalArticle)
-        .options(selectinload(LegalArticle.document))
-        .where(LegalArticle.article_id == article_id)
-    )
+    try:
+        row = await session.scalar(
+            select(LegalArticle)
+            .options(selectinload(LegalArticle.document))
+            .where(LegalArticle.article_id == article_id)
+        )
+    except SQLAlchemyError as exc:
+        raise _database_down() from exc
     if row is None:
         raise HTTPException(status_code=404, detail="Article not found")
     return _article_out(row)
@@ -85,8 +97,15 @@ async def get_article(article_id: int, session: AsyncSession = Depends(get_sessi
 
 @router.get("/cases", response_model=list[CaseOut])
 async def list_cases(session: AsyncSession = Depends(get_session)) -> list[LegalCase]:
-    rows = await session.scalars(select(LegalCase).order_by(LegalCase.case_id))
-    return list(rows.all())
+    try:
+        rows = await session.scalars(select(LegalCase).order_by(LegalCase.case_id))
+        return list(rows.all())
+    except SQLAlchemyError as exc:
+        raise _database_down() from exc
+
+
+def _database_down() -> HTTPException:
+    return HTTPException(status_code=503, detail="PostgreSQL is not reachable")
 
 
 def _article_out(row: LegalArticle) -> ArticleOut:
