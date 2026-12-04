@@ -49,7 +49,7 @@ export function Header({
               href={link.href}
               aria-current={route === link.route ? "page" : undefined}
               className={cn(
-                "whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition",
+                "whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass",
                 route === link.route ? "bg-pine text-paper" : "text-ink/75 hover:bg-line/60",
               )}
             >
@@ -64,7 +64,7 @@ export function Header({
               type="button"
               aria-pressed={language === item}
               className={cn(
-                "rounded-full px-3 py-1 text-sm font-semibold",
+                "rounded-full px-3 py-1 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass",
                 language === item ? "bg-pine text-paper" : "text-ink/70",
               )}
               onClick={() => onLanguage(item)}

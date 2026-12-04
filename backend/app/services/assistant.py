@@ -20,7 +20,29 @@ DISCLAIMER = {
 LANGUAGE_NAMES = {"kk": "Kazakh", "ru": "Russian", "en": "English"}
 
 _KAZAKH_LETTERS = re.compile(r"[әғқңөұүһіӘҒҚҢӨҰҮҺІ]")
-_ARTICLE_NUMBER = re.compile(r"\d+\s*[-–]?\s*бап|\bст\.?\s*\d+|\barticle\s*\d+", re.IGNORECASE)
+# Article numbers, including hyphenated ones such as 73-3. A following word
+# («бап», «статья») is not part of the number, and 136 is not read as 36.
+_DASH = r"[-–—]"
+_ARTICLE_NUM = rf"\d{{1,4}}(?:{_DASH}\d{{1,4}})?"
+_ORDINAL = rf"(?:{_DASH}\s*(?:шы|ші|ыншы|інші|я|й|ой|ый))?"
+_NUMBER_THEN_BAP = re.compile(
+    rf"(?<!\d)(?P<num>{_ARTICLE_NUM}){_ORDINAL}\s*{_DASH}?\s*бап",
+    re.IGNORECASE,
+)
+_NUMBER_THEN_STATYA = re.compile(
+    rf"(?<!\d)(?P<num>{_ARTICLE_NUM}){_ORDINAL}\s+стать\w+",
+    re.IGNORECASE,
+)
+_MARKER_THEN_NUMBER = re.compile(
+    rf"(?<!\w)(?:articles|article|art\.|стать(?:я|е|и|ю|ей|ям|ями|ях)|ст\.|ст(?!\w))"
+    rf"\s*(?:№\s*)?(?P<num>{_ARTICLE_NUM})",
+    re.IGNORECASE,
+)
+_MORE_NUMBERS = re.compile(
+    rf"\s*(?:,|және|и|and)\s*(?:№\s*)?(?P<num>{_ARTICLE_NUM})\b",
+    re.IGNORECASE,
+)
+_UNIT_AFTER = re.compile(r"^\s*(?:ай|күн|жыл|теңге|тг)\b", re.IGNORECASE)
 
 
 def detect_language(question: str, requested: str | None) -> str:
@@ -234,19 +256,41 @@ def _plain_answer(language: str, article_hits, case_hits) -> str:
     return "\n\n".join(parts)
 
 
-def _number_digits(value: str) -> str:
-    return "".join(character for character in value if character.isdigit())
+def _number_key(value: str) -> str:
+    match = re.search(_ARTICLE_NUM, value)
+    if match is None:
+        return ""
+    return match.group(0).replace("–", "-").replace("—", "-")
+
+
+def _add_citation(answer: str, match: re.Match[str], numbers: set[str]) -> None:
+    key = _number_key(match.group("num"))
+    if key:
+        numbers.add(key)
+    position = match.end()
+    while True:
+        tail = _MORE_NUMBERS.match(answer, position)
+        if tail is None or _UNIT_AFTER.match(answer, tail.end()):
+            break
+        key = _number_key(tail.group("num"))
+        if key:
+            numbers.add(key)
+        position = tail.end()
 
 
 def _cited_numbers(answer: str) -> set[str]:
-    return {_number_digits(match) for match in _ARTICLE_NUMBER.findall(answer) if _number_digits(match)}
+    numbers: set[str] = set()
+    for pattern in (_NUMBER_THEN_BAP, _NUMBER_THEN_STATYA, _MARKER_THEN_NUMBER):
+        for match in pattern.finditer(answer):
+            _add_citation(answer, match, numbers)
+    return numbers
 
 
 def _allowed_numbers(context: list[dict]) -> set[str]:
     return {
-        _number_digits(str(row.get("article_number", "")))
+        _number_key(str(row.get("article_number", "")))
         for row in context
-        if row.get("article_number") and _number_digits(str(row["article_number"]))
+        if row.get("article_number") and _number_key(str(row["article_number"]))
     }
 
 
@@ -288,6 +332,7 @@ async def _ask_model(question: str, language: str, context: list[dict]) -> tuple
         f"Reply in {language_name}. "
         "The rows may be in Kazakh or Russian; translate them faithfully. "
         "When replying in English, cite articles as 'Article N'. "
+        "When replying in Russian, cite articles as 'статья N' or 'N-бап'. "
         "Remind the reader that this is educational and not legal advice."
     )
     payload = json.dumps({"question": question, "rows": context}, ensure_ascii=False)

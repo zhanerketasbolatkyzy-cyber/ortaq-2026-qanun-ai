@@ -60,7 +60,7 @@ export function CasesPage({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder={text.casesSearch}
-          className="w-full rounded-full border border-line bg-card px-5 py-3 outline-none placeholder:text-ink/40 focus:border-brass md:max-w-md"
+          className="w-full rounded-full border border-line bg-card px-5 py-3 outline-none placeholder:text-ink/40 focus:border-brass focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass md:max-w-md"
         />
         {data.categories.length > 0 ? (
           <div className="flex flex-wrap gap-2" role="group" aria-label={text.areasTitle}>
@@ -110,7 +110,7 @@ function FilterChip({ active, onClick, children }: { active: boolean; onClick: (
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "rounded-full border px-4 py-2 text-sm font-semibold transition",
+        "rounded-full border px-4 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass",
         active ? "border-pine bg-pine text-paper" : "border-line bg-card text-ink/75 hover:border-brass",
       )}
     >
